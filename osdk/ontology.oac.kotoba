@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-open-jpn-gov
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.openjpngov.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-open-jpn-gov")
+  (:iri-base "https://itonami.cloud/ns/open-jpn-gov#")
+
+  (class :open-jpn-gov/MinistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/ministryNameJa :open-jpn-gov/ministryNameEn :open-jpn-gov/ministryCode :open-jpn-gov/establishedDate :open-jpn-gov/isActive])
+    (:invariant "roster.size == 38 && all(r -> r.piiFields.isEmpty()) && all(r -> r.isActive || r.abolishedDate != null)")
+    (:meaning "Enforces that the ministry roster contains exactly 38 entries matching the authoritative government directory, with no duplicates and no PII"))
+
+  (class :open-jpn-gov/StatuteDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/statuteTitleJa :open-jpn-gov/statuteTitleEn :open-jpn-gov/statuteType :open-jpn-gov/enactmentDate :open-jpn-gov/revisionCount :open-jpn-gov/isCurrentlyInForce])
+    (:invariant "all(q -> q.isReadOnly && q.outboundDecisions.isEmpty())")
+    (:meaning "Guarantees that the e-Gov statute proxy never mutates source data and only serves read-only queries."))
+
+  (class :open-jpn-gov/MinistryDirectoryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/pdsDid :open-jpn-gov/directorySlug :open-jpn-gov/lastSyncedAt :open-jpn-gov/syncStatus])
+    (:invariant "all(m -> m.directoryEntries.size <= 1 && all(e -> e.pdsDid != null))")
+    (:meaning "Ensures that each ministry resolves to exactly one DID, preventing ambiguous lookups."))
+
+  (class :open-jpn-gov/StatuteSearchQuery
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/queryTextJa :open-jpn-gov/queryTextEn :open-jpn-gov/resultCount :open-jpn-gov/executedAt :open-jpn-gov/cachedResult])
+    (:invariant "all(s -> s.classifications.exists(c -> c.isActive))")
+    (:meaning "Requires that every statute document is assigned exactly one active classification from the DMN table."))
+
+  (class :open-jpn-gov/LawTypeClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/classificationCode :open-jpn-gov/classificationLabelJa :open-jpn-gov/classificationLabelEn :open-jpn-gov/priority :open-jpn-gov/isActive])
+    (:invariant "all(q -> q.cachedResult -> q.executedAt < latestStatuteRevision(s))")
+    (:meaning "Ensures cached search results are invalidated when the underlying statute data changes."))
+
+  (class :open-jpn-gov/MinistryResolveRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:open-jpn-gov/DomainGovernedArtifact])
+    (:primary-key :open-jpn-gov/entityId)
+    (:required [:open-jpn-gov/entityId :open-jpn-gov/requestedMinistryName :open-jpn-gov/resolvedDid :open-jpn-gov/resolutionTimestamp :open-jpn-gov/resolutionOutcome])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An inbound request to resolve a ministry DID lookup, as handled by the BPMN resolve-ministry flow."))
+
+  (relation :open-jpn-gov/ministryHasDirectoryEntry
+    (:from :open-jpn-gov/MinistryRecord)
+    (:to :open-jpn-gov/MinistryDirectoryEntry)
+    (:foreign-key :open-jpn-gov/entityId))
+
+  (relation :open-jpn-gov/ministryIssuedStatute
+    (:from :open-jpn-gov/MinistryRecord)
+    (:to :open-jpn-gov/StatuteDocument)
+    (:foreign-key :open-jpn-gov/entityId))
+
+  (relation :open-jpn-gov/statuteClassifiedByLawType
+    (:from :open-jpn-gov/StatuteDocument)
+    (:to :open-jpn-gov/LawTypeClassification)
+    (:foreign-key :open-jpn-gov/entityId))
+
+  (relation :open-jpn-gov/directoryEntryResolvedByRequest
+    (:from :open-jpn-gov/MinistryDirectoryEntry)
+    (:to :open-jpn-gov/MinistryResolveRequest)
+    (:foreign-key :open-jpn-gov/entityId))
+
+  (relation :open-jpn-gov/searchQueryReturnedStatute
+    (:from :open-jpn-gov/StatuteSearchQuery)
+    (:to :open-jpn-gov/StatuteDocument)
+    (:foreign-key :open-jpn-gov/entityId))
+
+  (action :open-jpn-gov/sync-ministry-roster
+    (:target :open-jpn-gov/MinistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields."))
+
+  (action :open-jpn-gov/resolve-ministry-did
+    (:target :open-jpn-gov/MinistryResolveRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry."))
+
+  (action :open-jpn-gov/classify-statute-type
+    (:target :open-jpn-gov/LawTypeClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply the DMN law-type-classification decision table to assign a classification to a statute document."))
+
+  (action :open-jpn-gov/cache-statute-search
+    (:target :open-jpn-gov/StatuteSearchQuery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Store a statute search query result for subsequent identical queries to be served from cache."))
+
+  (action :open-jpn-gov/refresh-directory-entry
+    (:target :open-jpn-gov/MinistryDirectoryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus."))
+
+)

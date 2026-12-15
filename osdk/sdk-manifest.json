@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-jpn-gov-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOpenJpnGov",
+  "ontologySha256": "dd5d6bb51faa5e6a234272c3b670c1e7606f7edf944c1c491a7afe6e9b5873a4",
+  "ontologyMetadataSha256": "d7170bd1ea8e8e218ad4541fd2b1875789b4123cc29335ff8f9431d8bfd4b291",
+  "sdkTreeSha256": "e02f44cdd92cd4fbd20f59c5667575c1c8a6549aca29fb036de67eaba3a797a1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b7f20dfe8ad6f447af306e8d293ddd3caff091f779bae7421e5d8a2857565907"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "31609812c178028ca6311bee806c23addc297d8eeffca050c57edf1a6f0efcb8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ed028ef794c66d3bdb196c40804b17501c1a372f842d865850f109113e7d975d"
+    },
+    {
+      "path": "sdk/ontology/actions/cacheStatuteSearch.ts",
+      "sha256": "6733df49f1f34428b6344e7913a97daf0a15458a80a5c6a71f1b2a8a7b754b84"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyStatuteType.ts",
+      "sha256": "acbb8a26e01f7768de99a8129ea6e21c2f9526d198ae829020a9d7328a4aec80"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshDirectoryEntry.ts",
+      "sha256": "2f4a9fa2c661a1125c25776e34ffc072c7f3067323f517ffd7c60b7136c387d0"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveMinistryDid.ts",
+      "sha256": "a11bd8ebbf2b5390509b2e4e7a515594bb939d1a5920c66814d2d45e58f4d64d"
+    },
+    {
+      "path": "sdk/ontology/actions/syncMinistryRoster.ts",
+      "sha256": "63b054900b4836cdd4fe0e2de714a173eebfd73c93ccd6eb437a376358028635"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "671cfe635d4db9a153b58aa59eba3c0a498ea37936106ee01c5cff664db6fb04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2ae52549aa0df53ce48db18e9a9b9b9e15dd0bff345ef27d2aacdd7f8667a2cb"
+    },
+    {
+      "path": "sdk/ontology/objects/LawTypeClassification.ts",
+      "sha256": "9de5c8d6e5b73aefd590d0ede6740fe53e903bed5cd209e91b7e974cac8d511b"
+    },
+    {
+      "path": "sdk/ontology/objects/MinistryDirectoryEntry.ts",
+      "sha256": "b452eaadc382075b08df583427e4c652aa51653a79a1e66227e63a1f8b7678ad"
+    },
+    {
+      "path": "sdk/ontology/objects/MinistryRecord.ts",
+      "sha256": "ee80bd30276e2ac005e7bde5a9b90632d2a3e183d500d86e2a0953f44d199698"
+    },
+    {
+      "path": "sdk/ontology/objects/MinistryResolveRequest.ts",
+      "sha256": "b6cdbdc99bcbd06f555fa6ef2ef9f9b5eb5f6e0c075d9ba0d4b8450898c5cd97"
+    },
+    {
+      "path": "sdk/ontology/objects/StatuteDocument.ts",
+      "sha256": "1b507a9efbb8b6591777cc98785e8c6b0fba64737bf3f4256cd94ceb2a3f7ab6"
+    },
+    {
+      "path": "sdk/ontology/objects/StatuteSearchQuery.ts",
+      "sha256": "e460ea36aec348b4dcd7eb61aaf133b078e7141dd97dfb92b96fbb684191f472"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
