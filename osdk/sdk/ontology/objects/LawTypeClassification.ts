@@ -17,42 +17,50 @@ import type {
 
 export namespace LawTypeClassification {
   export type PropertyKeys =
-    | 'classificationCode'
-    | 'classificationLabelEn'
-    | 'classificationLabelJa'
+    | 'canonicalTargetId'
+    | 'classificationLabel'
+    | 'classifiedAt'
+    | 'confidence'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'priority'
+    | 'isOverride'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classifiedStatute: $SingleLinkAccessor<StatuteDocument>;
+    readonly statuteDocument: $SingleLinkAccessor<StatuteDocument>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationLabelEn'
+     *   display name: 'ClassificationLabel'
      */
-    readonly classificationLabelEn: $PropType['string'] | undefined;
+    readonly classificationLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationLabelJa'
+     *   display name: 'ClassifiedAt'
      */
-    readonly classificationLabelJa: $PropType['string'] | undefined;
+    readonly classifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Confidence'
+     */
+    readonly confidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +94,21 @@ export namespace LawTypeClassification {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsOverride'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isOverride: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface LawTypeClassification extends $ObjectTypeDefinition {
     strictProps: LawTypeClassification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LawTypeClassification';
-    description: 'A classification rule from the DMN decision table (law-type-classification.dmn) used to categorize statutes by legal type.';
-    displayName: '法令種別 Classification';
+    description: 'A DMN-driven classification record assigning a statute to a legal type category per dmn/law-type-classification.dmn.';
+    displayName: 'Law Type Classification';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface LawTypeClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifiedStatute: $ObjectMetadata.Link<StatuteDocument, false>;
+      statuteDocument: $ObjectMetadata.Link<StatuteDocument, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +175,27 @@ export interface LawTypeClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationCode'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationLabelEn'
+       *   display name: 'ClassificationLabel'
        */
-      classificationLabelEn: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationLabelJa'
+       *   display name: 'ClassifiedAt'
        */
-      classificationLabelJa: $PropertyDef<'string', 'nullable', 'single'>;
+      classifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Confidence'
+       */
+      confidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +229,21 @@ export interface LawTypeClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsOverride'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOverride: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

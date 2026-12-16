@@ -18,25 +18,34 @@ import type {
 
 export namespace MinistryRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'establishedDate'
     | 'executionMode'
+    | 'fetchedAt'
     | 'governanceStatus'
     | 'isActive'
-    | 'ministryCode'
-    | 'ministryNameEn'
-    | 'ministryNameJa'
+    | 'ontologyVerificationState'
+    | 'recordDid'
+    | 'recordUri'
+    | 'repositoryAnchorId'
+    | 'rosterIndex'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly directoryEntries: MinistryDirectoryEntry.ObjectSet;
-    readonly issuedStatutes: StatuteDocument.ObjectSet;
+    readonly directoryEntry: $SingleLinkAccessor<MinistryDirectoryEntry>;
+    readonly statuteDocuments: StatuteDocument.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +67,15 @@ export namespace MinistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EstablishedDate'
-     */
-    readonly establishedDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FetchedAt'
+     */
+    readonly fetchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +91,33 @@ export namespace MinistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MinistryCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ministryCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinistryNameEn'
+     *   display name: 'RecordDid'
      */
-    readonly ministryNameEn: $PropType['string'] | undefined;
+    readonly recordDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinistryNameJa'
+     *   display name: 'RecordUri'
      */
-    readonly ministryNameJa: $PropType['string'] | undefined;
+    readonly recordUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RosterIndex'
+     */
+    readonly rosterIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface MinistryRecord extends $ObjectTypeDefinition {
     strictProps: MinistryRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MinistryRecord';
-    description: 'A single entry in the 38-entry ministry roster (roster.ts), representing a Japanese central government ministry or agency.';
-    displayName: '府省庁 Record';
+    description: 'The canonical AT Protocol record for a ministry, fetched from the PDS and used as the authoritative source for DID lookups.';
+    displayName: 'Ministry Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +169,25 @@ export interface MinistryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      directoryEntries: $ObjectMetadata.Link<MinistryDirectoryEntry, true>;
-      issuedStatutes: $ObjectMetadata.Link<StatuteDocument, true>;
+      directoryEntry: $ObjectMetadata.Link<MinistryDirectoryEntry, false>;
+      statuteDocuments: $ObjectMetadata.Link<StatuteDocument, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +209,15 @@ export interface MinistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstablishedDate'
-       */
-      establishedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FetchedAt'
+       */
+      fetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +233,33 @@ export interface MinistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MinistryCode'
+       *   display name: 'OntologyVerificationState'
        */
-      ministryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinistryNameEn'
+       *   display name: 'RecordDid'
        */
-      ministryNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      recordDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinistryNameJa'
+       *   display name: 'RecordUri'
        */
-      ministryNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      recordUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RosterIndex'
+       */
+      rosterIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

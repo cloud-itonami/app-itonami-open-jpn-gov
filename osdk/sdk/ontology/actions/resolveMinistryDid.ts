@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveMinistryDid {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +53,34 @@ export namespace resolveMinistryDid {
       nullable: false;
       type: 'string';
     };
-    requestedMinistryName: {
-      displayName: 'RequestedMinistryName';
+    isResolved: {
+      displayName: 'IsResolved';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
-    resolutionOutcome: {
-      displayName: 'ResolutionOutcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    resolutionTimestamp: {
-      displayName: 'ResolutionTimestamp';
+    queryText: {
+      displayName: 'QueryText';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedAt: {
+      displayName: 'RequestedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     resolvedDid: {
@@ -80,9 +104,13 @@ export namespace resolveMinistryDid {
   };
 
   /**
-   * Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry.
+   * Processes a ministry name query against the roster and AT PDS records to produce a canonical DID resolution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,11 +121,15 @@ export namespace resolveMinistryDid {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requestedMinistryName: ActionParam.PrimitiveType<'string'>;
+    readonly isResolved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly resolutionOutcome?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolutionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly queryText: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly resolvedDid: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace resolveMinistryDid {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry.
+     * Processes a ministry name query against the roster and AT PDS records to produce a canonical DID resolution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveMinistryDid.Params,
@@ -124,20 +156,24 @@ export namespace resolveMinistryDid {
 }
 
 /**
- * Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry.
+ * Processes a ministry name query against the roster and AT PDS records to produce a canonical DID resolution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} requestedMinistryName
- * @param {ActionParam.PrimitiveType<"string">} [resolutionOutcome]
- * @param {ActionParam.PrimitiveType<"timestamp">} resolutionTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isResolved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} queryText
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [requestedAt]
  * @param {ActionParam.PrimitiveType<"string">} resolvedDid
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace resolveMinistryDid {
 export interface resolveMinistryDid extends ActionDefinition<resolveMinistryDid.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveMinistryDid';
-    description: "Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry.";
+    description: 'Processes a ministry name query against the roster and AT PDS records to produce a canonical DID resolution.';
     displayName: 'Resolve Ministry DID';
     modifiedEntities: {
       MinistryResolveRequest: {

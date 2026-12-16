@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyStatuteType {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    classificationCode: {
-      displayName: 'ClassificationCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationLabel: {
+      displayName: 'ClassificationLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    classificationLabelEn: {
-      displayName: 'ClassificationLabelEn';
+    classifiedAt: {
+      displayName: 'ClassifiedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    classificationLabelJa: {
-      displayName: 'ClassificationLabelJa';
+    confidence: {
+      displayName: 'Confidence';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +65,23 @@ export namespace classifyStatuteType {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isOverride: {
+      displayName: 'IsOverride';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    priority: {
-      displayName: 'Priority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,16 @@ export namespace classifyStatuteType {
   };
 
   /**
-   * Apply the DMN law-type-classification decision table to assign a classification to a statute document.
+   * Applies the DMN decision table (law-type-classification.dmn) to assign a legal type classification to a statute document.
    */
   export interface Params {
-    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly classificationLabelEn: ActionParam.PrimitiveType<'string'>;
+    readonly classificationLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly classificationLabelJa: ActionParam.PrimitiveType<'string'>;
+    readonly classifiedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly confidence: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +119,11 @@ export namespace classifyStatuteType {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isOverride?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace classifyStatuteType {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply the DMN law-type-classification decision table to assign a classification to a statute document.
+     * Applies the DMN decision table (law-type-classification.dmn) to assign a legal type classification to a statute document.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyStatuteType.Params,
@@ -132,29 +148,31 @@ export namespace classifyStatuteType {
 }
 
 /**
- * Apply the DMN law-type-classification decision table to assign a classification to a statute document.
+ * Applies the DMN decision table (law-type-classification.dmn) to assign a legal type classification to a statute document.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} classificationCode
- * @param {ActionParam.PrimitiveType<"string">} classificationLabelEn
- * @param {ActionParam.PrimitiveType<"string">} classificationLabelJa
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} classifiedAt
+ * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} [priority]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOverride]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface classifyStatuteType extends ActionDefinition<classifyStatuteType.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyStatuteType';
-    description: 'Apply the DMN law-type-classification decision table to assign a classification to a statute document.';
+    description: 'Applies the DMN decision table (law-type-classification.dmn) to assign a legal type classification to a statute document.';
     displayName: 'Classify Statute Type';
     modifiedEntities: {
       LawTypeClassification: {

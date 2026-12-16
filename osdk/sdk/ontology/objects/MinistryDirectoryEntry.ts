@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MinistryRecord } from './MinistryRecord.js';
 import type { MinistryResolveRequest } from './MinistryResolveRequest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +20,42 @@ import type {
 
 export namespace MinistryDirectoryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'directorySlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isMinistry'
     | 'lastSyncedAt'
-    | 'pdsDid'
-    | 'syncStatus'
+    | 'ministryDid'
+    | 'ministryNameEn'
+    | 'ministryNameJa'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ministryRecord: $SingleLinkAccessor<MinistryRecord>;
-    readonly resolveRequests: MinistryResolveRequest.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ministryRecords: MinistryRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly resolveRequest: $SingleLinkAccessor<MinistryResolveRequest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DirectorySlug'
+     *   display name: 'CreatedAt'
      */
-    readonly directorySlug: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,45 @@ export namespace MinistryDirectoryEntry {
     /**
      *   property status: active
      *
+     *   display name: 'IsMinistry'
+     */
+    readonly isMinistry: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastSyncedAt'
      */
     readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PdsDid'
+     *   display name: 'MinistryDid'
      */
-    readonly pdsDid: $PropType['string'] | undefined;
+    readonly ministryDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SyncStatus'
+     *   display name: 'MinistryNameEn'
      */
-    readonly syncStatus: $PropType['string'] | undefined;
+    readonly ministryNameEn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MinistryNameJa'
+     */
+    readonly ministryNameJa: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +164,8 @@ export interface MinistryDirectoryEntry extends $ObjectTypeDefinition {
     strictProps: MinistryDirectoryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MinistryDirectoryEntry';
-    description: 'A PDS (AT Protocol) record entry in the kotoba registry (registry.ts) mapping a ministry to its DID and directory metadata.';
-    displayName: '府省庁 Directory Entry';
+    description: 'A single entry in the public directory of Japanese central government ministries and agencies, sourced from the 38-entry roster in worker/src/roster.ts.';
+    displayName: 'Ministry Directory Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +173,16 @@ export interface MinistryDirectoryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ministryRecord: $ObjectMetadata.Link<MinistryRecord, false>;
-      resolveRequests: $ObjectMetadata.Link<MinistryResolveRequest, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ministryRecords: $ObjectMetadata.Link<MinistryRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      resolveRequest: $ObjectMetadata.Link<MinistryResolveRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,15 +191,15 @@ export interface MinistryDirectoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DirectorySlug'
+       *   display name: 'CreatedAt'
        */
-      directorySlug: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +227,45 @@ export interface MinistryDirectoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsMinistry'
+       */
+      isMinistry: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastSyncedAt'
        */
       lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PdsDid'
+       *   display name: 'MinistryDid'
        */
-      pdsDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ministryDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SyncStatus'
+       *   display name: 'MinistryNameEn'
        */
-      syncStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ministryNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MinistryNameJa'
+       */
+      ministryNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

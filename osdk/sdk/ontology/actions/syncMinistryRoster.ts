@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncMinistryRoster {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,17 +35,17 @@ export namespace syncMinistryRoster {
       nullable: false;
       type: 'string';
     };
-    establishedDate: {
-      displayName: 'EstablishedDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    fetchedAt: {
+      displayName: 'FetchedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,23 +59,35 @@ export namespace syncMinistryRoster {
       nullable: true;
       type: 'boolean';
     };
-    ministryCode: {
-      displayName: 'MinistryCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordDid: {
+      displayName: 'RecordDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ministryNameEn: {
-      displayName: 'MinistryNameEn';
+    recordUri: {
+      displayName: 'RecordUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ministryNameJa: {
-      displayName: 'MinistryNameJa';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rosterIndex: {
+      displayName: 'RosterIndex';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace syncMinistryRoster {
   };
 
   /**
-   * Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields.
+   * Synchronizes the full 38-entry ministry roster from worker/src/roster.ts into the ontology, updating all ministry records.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly establishedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly fetchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ministryCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ministryNameEn: ActionParam.PrimitiveType<'string'>;
+    readonly recordDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly ministryNameJa: ActionParam.PrimitiveType<'string'>;
+    readonly recordUri: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rosterIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace syncMinistryRoster {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields.
+     * Synchronizes the full 38-entry ministry roster from worker/src/roster.ts into the ontology, updating all ministry records.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncMinistryRoster.Params,
@@ -132,29 +156,32 @@ export namespace syncMinistryRoster {
 }
 
 /**
- * Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields.
+ * Synchronizes the full 38-entry ministry roster from worker/src/roster.ts into the ontology, updating all ministry records.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [establishedDate]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [fetchedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} ministryCode
- * @param {ActionParam.PrimitiveType<"string">} ministryNameEn
- * @param {ActionParam.PrimitiveType<"string">} ministryNameJa
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recordDid
+ * @param {ActionParam.PrimitiveType<"string">} recordUri
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} rosterIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncMinistryRoster extends ActionDefinition<syncMinistryRoster.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncMinistryRoster';
-    description: 'Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields.';
+    description: 'Synchronizes the full 38-entry ministry roster from worker/src/roster.ts into the ontology, updating all ministry records.';
     displayName: 'Sync Ministry Roster';
     modifiedEntities: {
       MinistryRecord: {
