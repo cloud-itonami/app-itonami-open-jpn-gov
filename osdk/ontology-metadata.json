@@ -2,8 +2,8 @@
   "actionTypes": {
     "cache-statute-search": {
       "apiName": "cache-statute-search",
-      "description": "Store a statute search query result for subsequent identical queries to be served from cache.",
-      "displayName": "Cache Statute Search Result",
+      "description": "Marks a statute search query as cached for subsequent identical lookups, reducing e-Gov API calls.",
+      "displayName": "Cache Statute Search",
       "operations": [
         {
           "objectTypeApiName": "StatuteSearchQuery",
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "cachedResult": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CachedResult",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -45,15 +45,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "executedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -118,22 +109,31 @@
             }
           }
         },
-        "queryTextEn": {
+        "isCached": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "QueryTextEn",
-          "required": true,
+          "displayName": "IsCached",
+          "required": false,
           "typeClasses": []
         },
-        "queryTextJa": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QueryTextJa",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "resultCount": {
@@ -142,6 +142,24 @@
           },
           "description": "",
           "displayName": "ResultCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "searchTerm": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SearchTerm",
+          "required": true,
+          "typeClasses": []
+        },
+        "searchTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SearchTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "classify-statute-type": {
       "apiName": "classify-statute-type",
-      "description": "Apply the DMN law-type-classification decision table to assign a classification to a statute document.",
+      "description": "Applies the DMN decision table (law-type-classification.dmn) to assign a legal type classification to a statute document.",
       "displayName": "Classify Statute Type",
       "operations": [
         {
@@ -178,30 +196,39 @@
         }
       ],
       "parameters": {
-        "classificationCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassificationCode",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationLabel",
           "required": true,
           "typeClasses": []
         },
-        "classificationLabelEn": {
+        "classifiedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ClassificationLabelEn",
+          "displayName": "ClassifiedAt",
           "required": true,
           "typeClasses": []
         },
-        "classificationLabelJa": {
+        "confidence": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ClassificationLabelJa",
+          "displayName": "Confidence",
           "required": true,
           "typeClasses": []
         },
@@ -294,21 +321,30 @@
             }
           }
         },
-        "isActive": {
+        "isOverride": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsOverride",
           "required": false,
           "typeClasses": []
         },
-        "priority": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Priority",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "refresh-directory-entry": {
       "apiName": "refresh-directory-entry",
-      "description": "Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus.",
+      "description": "Re-fetches the ministry directory entry from the AT Protocol PDS and updates the roster sync timestamp.",
       "displayName": "Refresh Directory Entry",
       "operations": [
         {
@@ -345,21 +381,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "directorySlug": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DirectorySlug",
           "required": true,
           "typeClasses": []
         },
@@ -443,30 +479,66 @@
             }
           }
         },
+        "isMinistry": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMinistry",
+          "required": false,
+          "typeClasses": []
+        },
         "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastSyncedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "pdsDid": {
+        "ministryDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PdsDid",
+          "displayName": "MinistryDid",
           "required": true,
           "typeClasses": []
         },
-        "syncStatus": {
+        "ministryNameEn": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SyncStatus",
+          "displayName": "MinistryNameEn",
+          "required": true,
+          "typeClasses": []
+        },
+        "ministryNameJa": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MinistryNameJa",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +566,7 @@
     },
     "resolve-ministry-did": {
       "apiName": "resolve-ministry-did",
-      "description": "Execute the BPMN resolve-ministry flow to look up a ministry's DID from the directory entry.",
+      "description": "Processes a ministry name query against the roster and AT PDS records to produce a canonical DID resolution.",
       "displayName": "Resolve Ministry DID",
       "operations": [
         {
@@ -503,6 +575,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,31 +682,49 @@
             }
           }
         },
-        "requestedMinistryName": {
+        "isResolved": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RequestedMinistryName",
+          "displayName": "IsResolved",
           "required": true,
           "typeClasses": []
         },
-        "resolutionOutcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResolutionOutcome",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "resolutionTimestamp": {
+        "queryText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QueryText",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ResolutionTimestamp",
-          "required": true,
+          "displayName": "RequestedAt",
+          "required": false,
           "typeClasses": []
         },
         "resolvedDid": {
@@ -652,7 +760,7 @@
     },
     "sync-ministry-roster": {
       "apiName": "sync-ministry-roster",
-      "description": "Refresh the 38-entry ministry roster from the authoritative source, updating isActive and establishedDate fields.",
+      "description": "Synchronizes the full 38-entry ministry roster from worker/src/roster.ts into the ontology, updating all ministry records.",
       "displayName": "Sync Ministry Roster",
       "operations": [
         {
@@ -661,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -686,15 +803,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "establishedDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EstablishedDate",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -723,6 +831,15 @@
               }
             }
           }
+        },
+        "fetchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FetchedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -768,30 +885,48 @@
           "required": false,
           "typeClasses": []
         },
-        "ministryCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MinistryCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordDid",
           "required": true,
           "typeClasses": []
         },
-        "ministryNameEn": {
+        "recordUri": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MinistryNameEn",
+          "displayName": "RecordUri",
           "required": true,
           "typeClasses": []
         },
-        "ministryNameJa": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MinistryNameJa",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rosterIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RosterIndex",
           "required": true,
           "typeClasses": []
         },
@@ -820,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-open-jpn-gov under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "LawTypeClassification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,11 +1066,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "classifiedStatute",
+          "apiName": "statuteDocument",
           "cardinality": "ONE",
-          "displayName": "classifiedStatute",
+          "displayName": "statuteDocument",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StatuteDocument.statute-classified-by-law-type.LawTypeClassification",
+          "linkTypeRid": "ri.StatuteDocument.statute-document-has-law-type-classification.LawTypeClassification",
           "objectTypeApiName": "StatuteDocument",
           "status": "ACTIVE"
         }
@@ -952,8 +1079,8 @@
         "aliases": [],
         "apiName": "LawTypeClassification",
         "datasources": [],
-        "description": "A classification rule from the DMN decision table (law-type-classification.dmn) used to categorize statutes by legal type.",
-        "displayName": "法令種別 Classification",
+        "description": "A DMN-driven classification record assigning a statute to a legal type category per dmn/law-type-classification.dmn.",
+        "displayName": "Law Type Classification",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -962,36 +1089,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "classificationCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassificationCode",
-            "rid": "ri.LawTypeClassification.classificationCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LawTypeClassification.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "classificationLabelEn": {
+          "classificationLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassificationLabelEn",
-            "rid": "ri.LawTypeClassification.classificationLabelEn",
+            "displayName": "ClassificationLabel",
+            "rid": "ri.LawTypeClassification.classificationLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "classificationLabelJa": {
+          "classifiedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ClassificationLabelJa",
-            "rid": "ri.LawTypeClassification.classificationLabelJa",
+            "displayName": "ClassifiedAt",
+            "rid": "ri.LawTypeClassification.classifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Confidence",
+            "rid": "ri.LawTypeClassification.confidence",
             "status": {
               "type": "active"
             },
@@ -1058,24 +1197,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isOverride": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.LawTypeClassification.isActive",
+            "displayName": "IsOverride",
+            "rid": "ri.LawTypeClassification.isOverride",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Priority",
-            "rid": "ri.LawTypeClassification.priority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LawTypeClassification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LawTypeClassification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1116,7 +1267,7 @@
     "MinistryDirectoryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,20 +1276,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "ministryRecord",
-          "cardinality": "ONE",
-          "displayName": "ministryRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MinistryRecord.ministry-has-directory-entry.MinistryDirectoryEntry",
+          "apiName": "ministryRecords",
+          "cardinality": "MANY",
+          "displayName": "ministryRecords",
+          "linkTypeRid": "ri.MinistryDirectoryEntry.ministry-directory-entry-has-ministry-record.MinistryRecord",
           "objectTypeApiName": "MinistryRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "resolveRequests",
-          "cardinality": "MANY",
-          "displayName": "resolveRequests",
-          "linkTypeRid": "ri.MinistryDirectoryEntry.directory-entry-resolved-by-request.MinistryResolveRequest",
+          "apiName": "resolveRequest",
+          "cardinality": "ONE",
+          "displayName": "resolveRequest",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MinistryResolveRequest.ministry-resolve-request-resolves-ministry-directory-e.MinistryDirectoryEntry",
           "objectTypeApiName": "MinistryResolveRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-jpn-gov-directory-to-repository-anchor.MinistryDirectoryEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-jpn-gov-directory-to-canonical-parent.MinistryDirectoryEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1146,8 +1315,8 @@
         "aliases": [],
         "apiName": "MinistryDirectoryEntry",
         "datasources": [],
-        "description": "A PDS (AT Protocol) record entry in the kotoba registry (registry.ts) mapping a ministry to its DID and directory metadata.",
-        "displayName": "府省庁 Directory Entry",
+        "description": "A single entry in the public directory of Japanese central government ministries and agencies, sourced from the 38-entry roster in worker/src/roster.ts.",
+        "displayName": "Ministry Directory Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1156,24 +1325,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MinistryDirectoryEntry.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MinistryDirectoryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "directorySlug": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DirectorySlug",
-            "rid": "ri.MinistryDirectoryEntry.directorySlug",
+            "displayName": "CreatedAt",
+            "rid": "ri.MinistryDirectoryEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1228,6 +1397,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isMinistry": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMinistry",
+            "rid": "ri.MinistryDirectoryEntry.isMinistry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1240,24 +1421,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pdsDid": {
+          "ministryDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PdsDid",
-            "rid": "ri.MinistryDirectoryEntry.pdsDid",
+            "displayName": "MinistryDid",
+            "rid": "ri.MinistryDirectoryEntry.ministryDid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "syncStatus": {
+          "ministryNameEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SyncStatus",
-            "rid": "ri.MinistryDirectoryEntry.syncStatus",
+            "displayName": "MinistryNameEn",
+            "rid": "ri.MinistryDirectoryEntry.ministryNameEn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ministryNameJa": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MinistryNameJa",
+            "rid": "ri.MinistryDirectoryEntry.ministryNameJa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MinistryDirectoryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MinistryDirectoryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1298,7 +1515,7 @@
     "MinistryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1307,18 +1524,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "directoryEntries",
-          "cardinality": "MANY",
-          "displayName": "directoryEntries",
-          "linkTypeRid": "ri.MinistryRecord.ministry-has-directory-entry.MinistryDirectoryEntry",
+          "apiName": "directoryEntry",
+          "cardinality": "ONE",
+          "displayName": "directoryEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MinistryDirectoryEntry.ministry-directory-entry-has-ministry-record.MinistryRecord",
           "objectTypeApiName": "MinistryDirectoryEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "issuedStatutes",
+          "apiName": "statuteDocuments",
           "cardinality": "MANY",
-          "displayName": "issuedStatutes",
-          "linkTypeRid": "ri.MinistryRecord.ministry-issued-statute.StatuteDocument",
+          "displayName": "statuteDocuments",
+          "linkTypeRid": "ri.MinistryRecord.ministry-record-hosts-statute-document.StatuteDocument",
           "objectTypeApiName": "StatuteDocument",
           "status": "ACTIVE"
         }
@@ -1327,8 +1545,8 @@
         "aliases": [],
         "apiName": "MinistryRecord",
         "datasources": [],
-        "description": "A single entry in the 38-entry ministry roster (roster.ts), representing a Japanese central government ministry or agency.",
-        "displayName": "府省庁 Record",
+        "description": "The canonical AT Protocol record for a ministry, fetched from the PDS and used as the authoritative source for DID lookups.",
+        "displayName": "Ministry Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1337,6 +1555,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MinistryRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1373,24 +1603,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "establishedDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EstablishedDate",
-            "rid": "ri.MinistryRecord.establishedDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.MinistryRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fetchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FetchedAt",
+            "rid": "ri.MinistryRecord.fetchedAt",
             "status": {
               "type": "active"
             },
@@ -1421,36 +1651,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ministryCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MinistryCode",
-            "rid": "ri.MinistryRecord.ministryCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MinistryRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ministryNameEn": {
+          "recordDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MinistryNameEn",
-            "rid": "ri.MinistryRecord.ministryNameEn",
+            "displayName": "RecordDid",
+            "rid": "ri.MinistryRecord.recordDid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ministryNameJa": {
+          "recordUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MinistryNameJa",
-            "rid": "ri.MinistryRecord.ministryNameJa",
+            "displayName": "RecordUri",
+            "rid": "ri.MinistryRecord.recordUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MinistryRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rosterIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RosterIndex",
+            "rid": "ri.MinistryRecord.rosterIndex",
             "status": {
               "type": "active"
             },
@@ -1491,7 +1745,7 @@
     "MinistryResolveRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,11 +1754,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "resolvedDirectoryEntry",
-          "cardinality": "ONE",
-          "displayName": "resolvedDirectoryEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MinistryDirectoryEntry.directory-entry-resolved-by-request.MinistryResolveRequest",
+          "apiName": "directoryEntries",
+          "cardinality": "MANY",
+          "displayName": "directoryEntries",
+          "linkTypeRid": "ri.MinistryResolveRequest.ministry-resolve-request-resolves-ministry-directory-e.MinistryDirectoryEntry",
           "objectTypeApiName": "MinistryDirectoryEntry",
           "status": "ACTIVE"
         }
@@ -1513,8 +1766,8 @@
         "aliases": [],
         "apiName": "MinistryResolveRequest",
         "datasources": [],
-        "description": "An inbound request to resolve a ministry DID lookup, as handled by the BPMN resolve-ministry flow.",
-        "displayName": "府省庁 Resolve Request",
+        "description": "An inbound request to resolve a ministry name or abbreviation to its canonical DID, processed by the resolveMinistryDid action.",
+        "displayName": "Ministry Resolve Request",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1523,6 +1776,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MinistryResolveRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.MinistryResolveRequest.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1583,36 +1860,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedMinistryName": {
+          "isResolved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RequestedMinistryName",
-            "rid": "ri.MinistryResolveRequest.requestedMinistryName",
+            "displayName": "IsResolved",
+            "rid": "ri.MinistryResolveRequest.isResolved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionOutcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResolutionOutcome",
-            "rid": "ri.MinistryResolveRequest.resolutionOutcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MinistryResolveRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionTimestamp": {
+          "queryText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QueryText",
+            "rid": "ri.MinistryResolveRequest.queryText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MinistryResolveRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ResolutionTimestamp",
-            "rid": "ri.MinistryResolveRequest.resolutionTimestamp",
+            "displayName": "RequestedAt",
+            "rid": "ri.MinistryResolveRequest.requestedAt",
             "status": {
               "type": "active"
             },
@@ -1665,7 +1966,7 @@
     "StatuteDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,29 +1975,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "issuingMinistry",
-          "cardinality": "ONE",
-          "displayName": "issuingMinistry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MinistryRecord.ministry-issued-statute.StatuteDocument",
-          "objectTypeApiName": "MinistryRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "classifications",
-          "cardinality": "MANY",
-          "displayName": "classifications",
-          "linkTypeRid": "ri.StatuteDocument.statute-classified-by-law-type.LawTypeClassification",
-          "objectTypeApiName": "LawTypeClassification",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "searchQuery",
           "cardinality": "ONE",
           "displayName": "searchQuery",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StatuteSearchQuery.search-query-returned-statute.StatuteDocument",
+          "linkTypeRid": "ri.StatuteSearchQuery.statute-search-query-returns-statute-document.StatuteDocument",
           "objectTypeApiName": "StatuteSearchQuery",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "lawTypeClassifications",
+          "cardinality": "MANY",
+          "displayName": "lawTypeClassifications",
+          "linkTypeRid": "ri.StatuteDocument.statute-document-has-law-type-classification.LawTypeClassification",
+          "objectTypeApiName": "LawTypeClassification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ministryRecord",
+          "cardinality": "ONE",
+          "displayName": "ministryRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MinistryRecord.ministry-record-hosts-statute-document.StatuteDocument",
+          "objectTypeApiName": "MinistryRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1704,8 +2005,8 @@
         "aliases": [],
         "apiName": "StatuteDocument",
         "datasources": [],
-        "description": "A statute or legal document retrieved via the e-Gov 法令 API proxy (xrpc-proxy.ts), representing a single law, cabinet order, or regulation.",
-        "displayName": "法令 Document",
+        "description": "A Japanese statute (法令) retrieved via the e-Gov API proxy, representing a single law, cabinet order, or regulation.",
+        "displayName": "Statute Document",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1714,6 +2015,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StatuteDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1786,12 +2099,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCurrentlyInForce": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCurrentlyInForce",
-            "rid": "ri.StatuteDocument.isCurrentlyInForce",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StatuteDocument.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StatuteDocument.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1880,7 +2205,7 @@
     "StatuteSearchQuery": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1889,10 +2214,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "returnedStatutes",
+          "apiName": "statuteDocuments",
           "cardinality": "MANY",
-          "displayName": "returnedStatutes",
-          "linkTypeRid": "ri.StatuteSearchQuery.search-query-returned-statute.StatuteDocument",
+          "displayName": "statuteDocuments",
+          "linkTypeRid": "ri.StatuteSearchQuery.statute-search-query-returns-statute-document.StatuteDocument",
           "objectTypeApiName": "StatuteDocument",
           "status": "ACTIVE"
         }
@@ -1901,8 +2226,8 @@
         "aliases": [],
         "apiName": "StatuteSearchQuery",
         "datasources": [],
-        "description": "A recorded search request against the e-Gov statute proxy, used for audit and caching purposes.",
-        "displayName": "法令 Search Query",
+        "description": "A search query submitted against the e-Gov 法令 API proxy, capturing the search parameters and result set metadata.",
+        "displayName": "Statute Search Query",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1911,12 +2236,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cachedResult": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CachedResult",
-            "rid": "ri.StatuteSearchQuery.cachedResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StatuteSearchQuery.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1959,18 +2284,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutedAt",
-            "rid": "ri.StatuteSearchQuery.executedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1995,24 +2308,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "queryTextEn": {
+          "isCached": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "QueryTextEn",
-            "rid": "ri.StatuteSearchQuery.queryTextEn",
+            "displayName": "IsCached",
+            "rid": "ri.StatuteSearchQuery.isCached",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "queryTextJa": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "QueryTextJa",
-            "rid": "ri.StatuteSearchQuery.queryTextJa",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StatuteSearchQuery.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StatuteSearchQuery.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2025,6 +2350,30 @@
             },
             "displayName": "ResultCount",
             "rid": "ri.StatuteSearchQuery.resultCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "searchTerm": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SearchTerm",
+            "rid": "ri.StatuteSearchQuery.searchTerm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "searchTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SearchTimestamp",
+            "rid": "ri.StatuteSearchQuery.searchTimestamp",
             "status": {
               "type": "active"
             },
@@ -2061,54 +2410,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openJpnGovDirectoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "openJpnGovDirectoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-jpn-gov-directory-to-repository-anchor.MinistryDirectoryEntry",
+          "objectTypeApiName": "MinistryDirectoryEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openJpnGovDirectoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "openJpnGovDirectoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-jpn-gov-directory-to-canonical-parent.MinistryDirectoryEntry",
+          "objectTypeApiName": "MinistryDirectoryEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOpenJpnGov",
-    "description": "Public reference ontology for the Japanese central government directory, ministry registry, and e-Gov statute proxy — read-only, no PII, no outbound decisions.",
+    "description": "Public reference ontology for the Japanese central government ministry directory, statute search, and ministry DID resolution, governing no actors and holding no keys.",
     "displayName": "Japanese Central Government Directory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-jpn-gov-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

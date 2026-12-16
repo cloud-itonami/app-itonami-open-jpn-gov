@@ -17,30 +17,32 @@ import type {
 
 export namespace StatuteSearchQuery {
   export type PropertyKeys =
-    | 'cachedResult'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'queryTextEn'
-    | 'queryTextJa'
+    | 'isCached'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resultCount'
+    | 'searchTerm'
+    | 'searchTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly returnedStatutes: StatuteDocument.ObjectSet;
+    readonly statuteDocuments: StatuteDocument.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CachedResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cachedResult: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +64,6 @@ export namespace StatuteSearchQuery {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
-     */
-    readonly executedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +76,39 @@ export namespace StatuteSearchQuery {
     /**
      *   property status: active
      *
-     *   display name: 'QueryTextEn'
+     *   display name: 'IsCached'
      */
-    readonly queryTextEn: $PropType['string'] | undefined;
+    readonly isCached: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QueryTextJa'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly queryTextJa: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ResultCount'
      */
     readonly resultCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SearchTerm'
+     */
+    readonly searchTerm: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SearchTimestamp'
+     */
+    readonly searchTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface StatuteSearchQuery extends $ObjectTypeDefinition {
     strictProps: StatuteSearchQuery.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StatuteSearchQuery';
-    description: 'A recorded search request against the e-Gov statute proxy, used for audit and caching purposes.';
-    displayName: '法令 Search Query';
+    description: 'A search query submitted against the e-Gov 法令 API proxy, capturing the search parameters and result set metadata.';
+    displayName: 'Statute Search Query';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface StatuteSearchQuery extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      returnedStatutes: $ObjectMetadata.Link<StatuteDocument, true>;
+      statuteDocuments: $ObjectMetadata.Link<StatuteDocument, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface StatuteSearchQuery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CachedResult'
+       *   display name: 'CanonicalTargetId'
        */
-      cachedResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +199,6 @@ export interface StatuteSearchQuery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
-       */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +211,39 @@ export interface StatuteSearchQuery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QueryTextEn'
+       *   display name: 'IsCached'
        */
-      queryTextEn: $PropertyDef<'string', 'nullable', 'single'>;
+      isCached: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QueryTextJa'
+       *   display name: 'OntologyVerificationState'
        */
-      queryTextJa: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ResultCount'
        */
       resultCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SearchTerm'
+       */
+      searchTerm: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SearchTimestamp'
+       */
+      searchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace cacheStatuteSearch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cachedResult: {
-      displayName: 'CachedResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,12 +35,6 @@ export namespace cacheStatuteSearch {
       nullable: false;
       type: 'string';
     };
-    executedAt: {
-      displayName: 'ExecutedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,16 +47,22 @@ export namespace cacheStatuteSearch {
       nullable: false;
       type: 'string';
     };
-    queryTextEn: {
-      displayName: 'QueryTextEn';
+    isCached: {
+      displayName: 'IsCached';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    queryTextJa: {
-      displayName: 'QueryTextJa';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     resultCount: {
@@ -70,6 +70,18 @@ export namespace cacheStatuteSearch {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    searchTerm: {
+      displayName: 'SearchTerm';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    searchTimestamp: {
+      displayName: 'SearchTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,10 @@ export namespace cacheStatuteSearch {
   };
 
   /**
-   * Store a statute search query result for subsequent identical queries to be served from cache.
+   * Marks a statute search query as cached for subsequent identical lookups, reducing e-Gov API calls.
    */
   export interface Params {
-    readonly cachedResult?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +109,21 @@ export namespace cacheStatuteSearch {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly queryTextEn: ActionParam.PrimitiveType<'string'>;
+    readonly isCached?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly queryTextJa: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resultCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly searchTerm: ActionParam.PrimitiveType<'string'>;
+
+    readonly searchTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace cacheStatuteSearch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Store a statute search query result for subsequent identical queries to be served from cache.
+     * Marks a statute search query as cached for subsequent identical lookups, reducing e-Gov API calls.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: cacheStatuteSearch.Params,
@@ -132,30 +148,32 @@ export namespace cacheStatuteSearch {
 }
 
 /**
- * Store a statute search query result for subsequent identical queries to be served from cache.
+ * Marks a statute search query as cached for subsequent identical lookups, reducing e-Gov API calls.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [cachedResult]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} queryTextEn
- * @param {ActionParam.PrimitiveType<"string">} queryTextJa
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCached]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} resultCount
+ * @param {ActionParam.PrimitiveType<"string">} searchTerm
+ * @param {ActionParam.PrimitiveType<"timestamp">} searchTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface cacheStatuteSearch extends ActionDefinition<cacheStatuteSearch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'cacheStatuteSearch';
-    description: 'Store a statute search query result for subsequent identical queries to be served from cache.';
-    displayName: 'Cache Statute Search Result';
+    description: 'Marks a statute search query as cached for subsequent identical lookups, reducing e-Gov API calls.';
+    displayName: 'Cache Statute Search';
     modifiedEntities: {
       StatuteSearchQuery: {
         created: true;

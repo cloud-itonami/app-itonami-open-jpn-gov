@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-open-jpn-gov
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.openjpngovdirectory.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-open-jpn-gov")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1826)
+    (:md/sha256 "b30c380d6a3687237b6dca9bf47af8ce42accf4caf9297dbc734bb51a4b2365f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5591)
+    (:md/sha256 "fb14e48c81a59b43825894e4b354a4cab9a92a7e2e45d9adca15c22a95f7463a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 7628)
+    (:md/sha256 "3f78b5db2ffdf981349d1a261e507a7cdf0b3facac43beeb045cf0c953936363"))
+
+)

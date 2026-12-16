@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshDirectoryEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    directorySlug: {
-      displayName: 'DirectorySlug';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +47,44 @@ export namespace refreshDirectoryEntry {
       nullable: false;
       type: 'string';
     };
+    isMinistry: {
+      displayName: 'IsMinistry';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastSyncedAt: {
       displayName: 'LastSyncedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    pdsDid: {
-      displayName: 'PdsDid';
+    ministryDid: {
+      displayName: 'MinistryDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    syncStatus: {
-      displayName: 'SyncStatus';
+    ministryNameEn: {
+      displayName: 'MinistryNameEn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ministryNameJa: {
+      displayName: 'MinistryNameJa';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,12 +104,12 @@ export namespace refreshDirectoryEntry {
   };
 
   /**
-   * Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus.
+   * Re-fetches the ministry directory entry from the AT Protocol PDS and updates the roster sync timestamp.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly directorySlug: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +119,19 @@ export namespace refreshDirectoryEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isMinistry?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pdsDid: ActionParam.PrimitiveType<'string'>;
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly syncStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ministryDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly ministryNameEn: ActionParam.PrimitiveType<'string'>;
+
+    readonly ministryNameJa: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace refreshDirectoryEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus.
+     * Re-fetches the ministry directory entry from the AT Protocol PDS and updates the roster sync timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshDirectoryEntry.Params,
@@ -124,28 +156,32 @@ export namespace refreshDirectoryEntry {
 }
 
 /**
- * Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus.
+ * Re-fetches the ministry directory entry from the AT Protocol PDS and updates the roster sync timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} directorySlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastSyncedAt
- * @param {ActionParam.PrimitiveType<"string">} pdsDid
- * @param {ActionParam.PrimitiveType<"string">} [syncStatus]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMinistry]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} ministryDid
+ * @param {ActionParam.PrimitiveType<"string">} ministryNameEn
+ * @param {ActionParam.PrimitiveType<"string">} ministryNameJa
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface refreshDirectoryEntry extends ActionDefinition<refreshDirectoryEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshDirectoryEntry';
-    description: 'Re-sync a single ministry directory entry from its AT Protocol PDS record, updating lastSyncedAt and syncStatus.';
+    description: 'Re-fetches the ministry directory entry from the AT Protocol PDS and updates the roster sync timestamp.';
     displayName: 'Refresh Directory Entry';
     modifiedEntities: {
       MinistryDirectoryEntry: {

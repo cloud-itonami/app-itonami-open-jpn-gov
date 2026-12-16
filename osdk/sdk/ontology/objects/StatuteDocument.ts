@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MinistryRecord } from './MinistryRecord.js';
-import type { LawTypeClassification } from './LawTypeClassification.js';
 import type { StatuteSearchQuery } from './StatuteSearchQuery.js';
+import type { LawTypeClassification } from './LawTypeClassification.js';
+import type { MinistryRecord } from './MinistryRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,13 +19,15 @@ import type {
 
 export namespace StatuteDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'enactmentDate'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrentlyInForce'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revisionCount'
     | 'statuteTitleEn'
     | 'statuteTitleJa'
@@ -34,12 +36,18 @@ export namespace StatuteDocument {
     | 'validationDigest';
 
   export interface Links {
-    readonly classifications: LawTypeClassification.ObjectSet;
-    readonly issuingMinistry: $SingleLinkAccessor<MinistryRecord>;
+    readonly lawTypeClassifications: LawTypeClassification.ObjectSet;
+    readonly ministryRecord: $SingleLinkAccessor<MinistryRecord>;
     readonly searchQuery: $SingleLinkAccessor<StatuteSearchQuery>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +87,15 @@ export namespace StatuteDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentlyInForce'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCurrentlyInForce: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +162,8 @@ export interface StatuteDocument extends $ObjectTypeDefinition {
     strictProps: StatuteDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StatuteDocument';
-    description: 'A statute or legal document retrieved via the e-Gov 法令 API proxy (xrpc-proxy.ts), representing a single law, cabinet order, or regulation.';
-    displayName: '法令 Document';
+    description: 'A Japanese statute (法令) retrieved via the e-Gov API proxy, representing a single law, cabinet order, or regulation.';
+    displayName: 'Statute Document';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +171,26 @@ export interface StatuteDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifications: $ObjectMetadata.Link<LawTypeClassification, true>;
-      issuingMinistry: $ObjectMetadata.Link<MinistryRecord, false>;
+      lawTypeClassifications: $ObjectMetadata.Link<LawTypeClassification, true>;
+      ministryRecord: $ObjectMetadata.Link<MinistryRecord, false>;
       searchQuery: $ObjectMetadata.Link<StatuteSearchQuery, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +230,15 @@ export interface StatuteDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentlyInForce'
+       *   display name: 'OntologyVerificationState'
        */
-      isCurrentlyInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
